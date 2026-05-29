@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaid Ashiq DB | Database Center</title>
+    <style>
+        :root {
+            --bg: #0a0e14;
+            --surface: #131820;
+            --surface-2: #1a1f2b;
+            --gold: #c9a84c;
+            --gold-light: #e0c878;
+            --gold-dark: #8b6914;
+            --blue-accent: #4a90d9;
+            --blue-glow: #2d5f9e;
+            --text: #e2e2e2;
+            --text-muted: #9498a0;
+            --text-bright: #ffffff;
+            --danger: #e05555;
+            --success: #4caf84;
+            --border: #252a35;
+            --border-glow: #3a3f4d;
+            --radius-sm: 10px;
+            --radius: 16px;
+            --radius-lg: 22px;
+            --shadow-card: 0 8px 40px rgba(0, 0, 0, 0.45);
+            --shadow-gold: 0 0 30px rgba(201, 168, 76, 0.2);
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background orbs */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatOrb 12s ease-in-out infinite;
+        }
+        .bg-orb.orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #c9a84c 0%, transparent 70%);
+            top: -15%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+        .bg-orb.orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #4a90d9 0%, transparent 70%);
+            bottom: -12%;
+            right: -8%;
+            animation-delay: -5s;
+        }
+        .bg-orb.orb-3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, #8b6914 0%, transparent 70%);
+            top: 55%;
+            left: 45%;
+            animation-delay: -9s;
+            opacity: 0.07;
+        }
+
+        @keyframes floatOrb {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(40px, -50px) scale(1.15);
+            }
+            50% {
+                transform: translate(-20px, 30px) scale(0.9);
+            }
+            75% {
+                transform: translate(-50px, -20px) scale(1.08);
+            }
+        }
+
+        /* Grid pattern overlay */
+        .grid-overlay {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Main container */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 580px;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .header .db-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 14px;
+            background: linear-gradient(135deg, #1a1f2b 0%, #252a35 100%);
+            border: 2px solid var(--border-glow);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: iconPulse 3s ease-in-out infinite;
+            box-shadow: var(--shadow-gold);
+        }
+        @keyframes iconPulse {
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(201, 168, 76, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(201, 168, 76, 0.45), 0 0 60px rgba(201, 168, 76, 0.15);
+            }
+        }
+        .header .db-icon svg {
+            width: 30px;
+            height: 30px;
+            fill: none;
+            stroke: var(--gold);
+            stroke-width: 2;
+        }
+        .header h1 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            color: var(--text-bright);
+            margin-bottom: 4px;
+        }
+        .header h1 .gold-text {
+            color: var(--gold-light);
+            position: relative;
+        }
+        .header .subtitle {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+        .header .dev-credit {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            transition: var(--transition);
+        }
+        .header .dev-credit:hover {
+            border-color: var(--gold-dark);
+            color: var(--gold-light);
+            box-shadow: 0 0 18px rgba(201, 168, 76, 0.12);
+        }
+        .header .dev-credit .dev-name {
+            color: var(--gold);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* Search card */
+        .search-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px 22px;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .search-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-dark), var(--gold-light), var(--gold-dark), transparent);
+            opacity: 0.7;
+            animation: shimmerLine 3s ease-in-out infinite;
+        }
+        @keyframes shimmerLine {
+            0%,
+            100% {
+                opacity: 0.4;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+        .search-card .input-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .search-card input {
+            flex: 1;
+            min-width: 180px;
+            padding: 14px 18px;
+            background: var(--surface-2);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-bright);
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            outline: none;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .search-card input::placeholder {
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+        .search-card input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 6px rgba(201, 168, 76, 0.06), 0 0 22px rgba(201, 168, 76, 0.1);
+        }
+        .search-card input:focus::placeholder {
+            opacity: 0.5;
+        }
+
+        /* Animated buttons */
+        .btn {
+            padding: 13px 22px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: inherit;
+            text-transform: uppercase;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            opacity: 0;
+            transition: opacity 0.35s;
+            pointer-events: none;
+        }
+        .btn:hover::after {
+            opacity: 1;
+        }
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Primary button - Search */
+        .btn-search {
+            background: linear-gradient(135deg, #c9a84c 0%, #b8942f 50%, #a07e1e 100%);
+            color: #0a0e14;
+            box-shadow: 0 4px 18px rgba(201, 168, 76, 0.3);
+            font-weight: 700;
+        }
+        .btn-search::after {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, transparent 60%);
+        }
+        .btn-search:hover {
+            box-shadow: 0 6px 28px rgba(201, 168, 76, 0.5);
+            transform: translateY(-2px);
+        }
+        .btn-search:active {
+            transform: translateY(0) scale(0.96);
+            box-shadow: 0 3px 12px rgba(201, 168, 76, 0.3);
+        }
+        .btn-search.loading {
+            pointer-events: none;
+            opacity: 0.75;
+        }
+        .btn-search .spinner {
+            display: none;
+            width: 16px;
+            height: 16px;
+            border: 2.5px solid transparent;
+            border-top-color: #0a0e14;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+        .btn-search.loading .spinner {
+            display: inline-block;
+        }
+        .btn-search.loading .btn-icon {
+            display: none;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Copy button */
+        .btn-copy {
+            background: transparent;
+            border: 2px solid var(--border-glow);
+            color: var(--text-bright);
+            box-shadow: 0 0 0 rgba(74, 144, 217, 0);
+        }
+        .btn-copy::after {
+            background: rgba(74, 144, 217, 0.08);
+        }
+        .btn-copy:hover {
+            border-color: var(--blue-accent);
+            box-shadow: 0 0 24px rgba(74, 144, 217, 0.25);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        .btn-copy.copied {
+            border-color: var(--success) !important;
+            box-shadow: 0 0 20px rgba(76, 175, 132, 0.35) !important;
+            color: var(--success) !important;
+            animation: copyBounce 0.5s ease;
+        }
+        @keyframes copyBounce {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            30% {
+                transform: scale(1.06);
+            }
+            60% {
+                transform: scale(0.97);
+            }
+        }
+
+        /* Results area */
+        .results-container {
+            margin-top: 20px;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+        .results-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+        .result-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+        }
+        .result-card:hover {
+            border-color: var(--border-glow);
+            box-shadow: var(--shadow-card), 0 0 30px rgba(201, 168, 76, 0.08);
+        }
+        .result-card .result-header {
+            background: var(--surface-2);
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .result-card .result-header .badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: rgba(76, 175, 132, 0.12);
+            color: var(--success);
+            border: 1px solid rgba(76, 175, 132, 0.25);
+        }
+        .result-card .result-header .network-badge {
+            background: rgba(74, 144, 217, 0.1);
+            color: var(--blue-accent);
+            border: 1px solid rgba(74, 144, 217, 0.25);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+        }
+        .result-card .result-body {
+            padding: 18px;
+            display: grid;
+            gap: 10px;
+        }
+        .result-card .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 14px;
+            background: var(--surface-2);
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            transition: var(--transition);
+        }
+        .result-card .info-row:hover {
+            border-color: var(--border-glow);
+            background: #1d2330;
+        }
+        .result-card .info-row .info-label {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--text-muted);
+            font-weight: 600;
+            min-width: 65px;
+            flex-shrink: 0;
+        }
+        .result-card .info-row .info-value {
+            font-size: 0.9rem;
+            color: var(--text-bright);
+            font-weight: 500;
+            word-break: break-all;
+            letter-spacing: 0.2px;
+        }
+        .result-card .copy-row {
+            padding: 14px 18px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Error / Not found */
+        .error-msg {
+            color: var(--danger);
+            text-align: center;
+            padding: 14px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* Hidden elements */
+        .hidden-dom {
+            display: none;
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .search-card .input-group {
+                flex-direction: column;
+            }
+            .btn {
+                justify-content: center;
+                width: 100%;
+            }
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            .result-card .info-row {
+                flex-direction: column;
+                gap: 2px;
+            }
+            .result-card .info-row .info-label {
+                min-width: auto;
+            }
+        }
+
+        /* Ripple effect on buttons */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(0);
+            animation: rippleAnim 0.65s ease-out forwards;
+            pointer-events: none;
+        }
+        @keyframes rippleAnim {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Entrance animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .main-container {
+            animation: fadeInUp 0.7s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background orbs -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Hidden DOM elements for developer, telegram, channel -->
+    <div class="hidden-dom" id="hiddenDeveloper" aria-hidden="true">WASIF ALI</div>
+    <div class="hidden-dom" id="hiddenTelegram" aria-hidden="true">@FREEHACKS95</div>
+    <div class="hidden-dom" id="hiddenChannel" aria-hidden="true">@THE_FREE_HACKS</div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="db-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <ellipse cx="12" cy="6" rx="8" ry="3"/>
+                    <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/>
+                    <path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/>
+                </svg>
+            </div>
+            <h1>Database <span class="gold-text">Center</span></h1>
+            <p class="subtitle">Zaid Ashiq DB</p>
+            <div class="dev-credit">
+                Developed by <span class="dev-name">ZAID ASHIQ</span>
+            </div>
+        </div>
+
+        <!-- Search Card -->
+        <div class="search-card" id="searchCard">
+            <div class="input-group">
+                <input
+                type="text"
+                id="phoneInput"
+                placeholder="Enter phone number to search..."
+                maxlength="15"
+                autocomplete="off"
+                >
+                <button class="btn btn-search" id="btnSearch" onclick="performSearch()">
+                    <span class="btn-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                    </span>
+                    <span class="spinner"></span>
+                    Search
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Container -->
+        <div class="results-container" id="resultsContainer">
+            <div class="result-card" id="resultCard">
+                <div class="result-header">
+                    <span class="badge" id="resultBadge">✅ Record Found</span>
+                    <span class="network-badge" id="networkBadge">Network</span>
+                </div>
+                <div class="result-body">
+                    <div class="info-row">
+                        <span class="info-label">👤 Name</span>
+                        <span class="info-value" id="infoName">—</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">📱 Mobile</span>
+                        <span class="info-value" id="infoMobile">—</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">🆔 CNIC</span>
+                        <span class="info-value" id="infoCnic">—</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">📍 Address</span>
+                        <span class="info-value" id="infoAddress">—</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">📡 Network</span>
+                        <span class="info-value" id="infoNetwork">—</span>
+                    </div>
+                </div>
+                <div class="copy-row">
+                    <button class="btn btn-copy" id="btnCopy" onclick="copyDetails()" title="Copy all details">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                        <span id="copyBtnText">Copy Details</span>
+                    </button>
+                </div>
+            </div>
+            <div class="error-msg" id="errorMsg" style="display:none;"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- Store last fetched data for copying ---
+        let lastFetchedData = null;
+        let isSearching = false;
+
+        // --- DOM references ---
+        const phoneInput = document.getElementById('phoneInput');
+        const btnSearch = document.getElementById('btnSearch');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const resultCard = document.getElementById('resultCard');
+        const errorMsg = document.getElementById('errorMsg');
+        const btnCopy = document.getElementById('btnCopy');
+        const copyBtnText = document.getElementById('copyBtnText');
+        const resultBadge = document.getElementById('resultBadge');
+        const networkBadge = document.getElementById('networkBadge');
+
+        // Info fields
+        const infoName = document.getElementById('infoName');
+        const infoMobile = document.getElementById('infoMobile');
+        const infoCnic = document.getElementById('infoCnic');
+        const infoAddress = document.getElementById('infoAddress');
+        const infoNetwork = document.getElementById('infoNetwork');
+
+        // --- Hidden DOM elements (populated from API response) ---
+        const hiddenDeveloper = document.getElementById('hiddenDeveloper');
+        const hiddenTelegram = document.getElementById('hiddenTelegram');
+        const hiddenChannel = document.getElementById('hiddenChannel');
+
+        // --- Ripple effect on buttons ---
+        document.addEventListener('click', function(e) {
+            const btn = e.target.closest('.btn');
+            if (!btn) return;
+
+            const ripple = document.createElement('span');
+            ripple.className = 'ripple';
+            const rect = btn.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+            ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+            btn.appendChild(ripple);
+            ripple.addEventListener('animationend', () => ripple.remove());
+        });
+
+        // --- Enter key triggers search ---
+        phoneInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                performSearch();
+            }
+        });
+
+        // --- Perform Search ---
+        async function performSearch() {
+            if (isSearching) return;
+
+            const rawNumber = phoneInput.value.trim();
+            if (!rawNumber) {
+                showError('⚠️ Please enter a phone number to search.');
+                shakeElement(phoneInput);
+                return;
+            }
+
+            // Clean the number
+            const cleanedNumber = rawNumber.replace(/[\s\-\(\)\+]/g, '');
+            if (!/^\d{10,15}$/.test(cleanedNumber)) {
+                showError('⚠️ Please enter a valid phone number (10-15 digits).');
+                shakeElement(phoneInput);
+                return;
+            }
+
+            // Start loading
+            isSearching = true;
+            btnSearch.classList.add('loading');
+            btnSearch.querySelector('.btn-icon').style.display = 'none';
+            resultsContainer.classList.remove('visible');
+            errorMsg.style.display = 'none';
+            resultCard.style.display = 'block';
+            lastFetchedData = null;
+            resetCopyButton();
+
+            try {
+                const apiUrl = `https://sim-info-api.wasif-ali.workers.dev/?search=${encodeURIComponent(cleanedNumber)}`;
+                const response = await fetch(apiUrl, {
+                    method: 'GET',
+                    headers: { 'Accept': 'application/json' },
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Server responded with status ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                // Update hidden DOM elements with API response data
+                if (data.developer) {
+                    hiddenDeveloper.textContent = data.developer;
+                }
+                if (data.telegram) {
+                    hiddenTelegram.textContent = data.telegram;
+                }
+                if (data.channel) {
+                    hiddenChannel.textContent = data.channel;
+                }
+
+                // Check if records exist
+                if (!data.success || !data.records || data.records.length === 0) {
+                    showError('🔍 No records found for this number.');
+                    resultCard.style.display = 'none';
+                    resultsContainer.classList.add('visible');
+                    lastFetchedData = null;
+                } else {
+                    // Display the first record
+                    const record = data.records[0];
+                    lastFetchedData = record;
+
+                    infoName.textContent = record.name || 'N/A';
+                    infoMobile.textContent = record.mobile || cleanedNumber;
+                    infoCnic.textContent = record.cnic || 'N/A';
+                    infoAddress.textContent = record.address || 'N/A';
+                    infoNetwork.textContent = record.network || 'N/A';
+
+                    // Update badges
+                    resultBadge.textContent = '✅ Record Found';
+                    resultBadge.style.background = 'rgba(76, 175, 132, 0.12)';
+                    resultBadge.style.color = '#4caf84';
+                    resultBadge.style.borderColor = 'rgba(76, 175, 132, 0.25)';
+
+                    networkBadge.textContent = record.network || 'Unknown';
+                    if (record.network && record.network.toLowerCase().includes('jazz')) {
+                        networkBadge.style.background = 'rgba(220, 50, 50, 0.1)';
+                        networkBadge.style.color = '#e05555';
+                        networkBadge.style.borderColor = 'rgba(220, 50, 50, 0.25)';
+                    } else if (record.network && record.network.toLowerCase().includes('zong')) {
+                        networkBadge.style.background = 'rgba(74, 144, 217, 0.1)';
+                        networkBadge.style.color = '#4a90d9';
+                        networkBadge.style.borderColor = 'rgba(74, 144, 217, 0.25)';
+                    } else if (record.network && record.network.toLowerCase().includes('telenor')) {
+                        networkBadge.style.background = 'rgba(0, 200, 150, 0.1)';
+                        networkBadge.style.color = '#00c896';
+                        networkBadge.style.borderColor = 'rgba(0, 200, 150, 0.25)';
+                    } else if (record.network && record.network.toLowerCase().includes('ufone')) {
+                        networkBadge.style.background = 'rgba(255, 180, 0, 0.1)';
+                        networkBadge.style.color = '#ffb400';
+                        networkBadge.style.borderColor = 'rgba(255, 180, 0, 0.25)';
+                    } else {
+                        networkBadge.style.background = 'rgba(74, 144, 217, 0.1)';
+                        networkBadge.style.color = '#4a90d9';
+                        networkBadge.style.borderColor = 'rgba(74, 144, 217, 0.25)';
+                    }
+
+                    resultCard.style.display = 'block';
+                    errorMsg.style.display = 'none';
+                    resultsContainer.classList.add('visible');
+
+                    // Subtle highlight animation on result card
+                    resultCard.style.transition = 'none';
+                    resultCard.style.boxShadow =
+                    'var(--shadow-card), 0 0 0 3px rgba(201,168,76,0.25), 0 0 40px rgba(201,168,76,0.2)';
+                    setTimeout(() => {
+                        resultCard.style.transition = 'var(--transition)';
+                        resultCard.style.boxShadow = 'var(--shadow-card)';
+                    }, 700);
+                }
+            } catch (err) {
+                console.error('Search error:', err);
+                showError('⚠️ Failed to fetch data. Please check your connection or try again.');
+                resultCard.style.display = 'none';
+                resultsContainer.classList.add('visible');
+                lastFetchedData = null;
+            } finally {
+                isSearching = false;
+                btnSearch.classList.remove('loading');
+                btnSearch.querySelector('.btn-icon').style.display = '';
+            }
+        }
+
+        // --- Copy Details ---
+        function copyDetails() {
+            if (!lastFetchedData) {
+                showError('📋 No data to copy. Please search first.');
+                return;
+            }
+
+            const record = lastFetchedData;
+            const copyText = [
+                `📋 *Record Details*`,
+                `────────────────────`,
+                `👤 Name    : ${record.name || 'N/A'}`,
+                `📱 Mobile  : ${record.mobile || 'N/A'}`,
+                `🆔 CNIC    : ${record.cnic || 'N/A'}`,
+                `📍 Address : ${record.address || 'N/A'}`,
+                `📡 Network : ${record.network || 'N/A'}`,
+                `────────────────────`,
+                `🔍 Searched via Zaid Ashiq DB`,
+                `👨‍💻 Developer: ZAID ASHIQ`,
+            ].join('\n');
+
+            // Use Clipboard API
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(copyText).then(() => {
+                    showCopySuccess();
+                }).catch(() => {
+                    fallbackCopy(copyText);
+                });
+            } else {
+                fallbackCopy(copyText);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            textarea.style.top = '-9999px';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showCopySuccess();
+            } catch (e) {
+                showError('❌ Failed to copy. Please try again.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showCopySuccess() {
+            btnCopy.classList.add('copied');
+            copyBtnText.textContent = 'Copied! ✅';
+            const originalSVG = btnCopy.querySelector('svg');
+            if (originalSVG) {
+                originalSVG.style.display = 'none';
+            }
+
+            setTimeout(() => {
+                btnCopy.classList.remove('copied');
+                copyBtnText.textContent = 'Copy Details';
+                if (originalSVG) {
+                    originalSVG.style.display = '';
+                }
+            }, 2200);
+        }
+
+        function resetCopyButton() {
+            btnCopy.classList.remove('copied');
+            copyBtnText.textContent = 'Copy Details';
+            const svg = btnCopy.querySelector('svg');
+            if (svg) svg.style.display = '';
+        }
+
+        // --- Show error ---
+        function showError(message) {
+            errorMsg.textContent = message;
+            errorMsg.style.display = 'block';
+            resultCard.style.display = 'none';
+            resultsContainer.classList.add('visible');
+            lastFetchedData = null;
+            resetCopyButton();
+        }
+
+        // --- Shake animation ---
+        function shakeElement(el) {
+            el.style.transition = 'none';
+            el.style.borderColor = '#e05555';
+            el.style.boxShadow = '0 0 0 6px rgba(224,85,85,0.1), 0 0 18px rgba(224,85,85,0.2)';
+            el.style.animation = 'shake 0.5s ease';
+            setTimeout(() => {
+                el.style.transition = 'var(--transition)';
+                el.style.borderColor = '';
+                el.style.boxShadow = '';
+                el.style.animation = '';
+            }, 550);
+        }
+
+        // Inject shake keyframes
+        const shakeStyle = document.createElement('style');
+        shakeStyle.textContent = `
+                    @keyframes shake {
+                        0%,100% { transform: translateX(0); }
+                        20% { transform: translateX(-8px); }
+                        40% { transform: translateX(8px); }
+                        60% { transform: translateX(-5px); }
+                        80% { transform: translateX(5px); }
+                    }
+                `;
+        document.head.appendChild(shakeStyle);
+
+        // --- Initial focus ---
+        setTimeout(() => {
+            phoneInput.focus();
+        }, 600);
+
+        console.log('%c🔐 Zaid Ashiq DB %c| Database Center',
+            'color: #c9a84c; font-size: 1.2rem; font-weight: bold;',
+            'color: #9498a0;');
+        console.log('%c👨‍💻 Developed by ZAID ASHIQ', 'color: #e2e2e2; font-style: italic;');
+    </script>
+</body>
+</html>
